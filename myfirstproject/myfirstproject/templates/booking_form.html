@@ -1,0 +1,92 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+  <title>Booking Form</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  
+  <nav>
+    <a href="{% url 'home' %}">Home</a> |
+  
+    <a href="{% url 'customuser_list' %}">View Customers</a>
+    <a href="{% url 'service_list' %}">Service List</a> |
+   
+    <a href="{% url 'booking_list' %}">Booking List</a> |
+  
+    <a href="{% url 'payment_list' %}">Payment List</a> |
+    <a href="{% url  'garage_list' %}">Garage List</a>
+|
+<a href="{% url 'review_list' %}">Review List</a> |
+
+    <a href="{% url 'contact' %}">Contact Us</a>
+    <a href="{% url 'about' %}">About Us</a>
+ 
+</nav>
+  <h1>Booking Form</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <br>
+ 
+
+
+    <div class="form-group">
+      <label for="vehicle_type">Select Vehicle Type:</label>
+      <select id="vehicle_type" name="vehicle_type" required>
+          <option value="">-- Select Vehicle --</option>
+          <option value="Car">Car</option>
+          <option value="Bike">Bike</option>
+          <option value="Truck">Truck</option>
+          <option value="SUV">SUV</option>
+          <option value="Bus">Bus</option>
+          <option value="Van">Van</option>
+      </select>
+  </div>
+  <br>
+ <br>
+     {% comment %} <div class="form-group">
+      <label for="service_type">Select Vehicle Service Type:</label>
+      <select id="service_type" name="service_type" required>
+          <option value="">-- Select Service --</option>
+          <option value="Oil Change">Oil Change</option>
+          <option value="Engine Repair">Engine Repair</option>
+          <option value="Battery Check">Battery Check</option>
+          <option value="Tire Replacement">Tire Replacement</option>
+          <option value="Brake Service">Brake Service</option>
+          <option value="Car Wash">Car Wash</option>
+          <option value="Full Vehicle Inspection">Full Vehicle Inspection</option>
+      </select>
+  </div>
+  <br>
+  <br> {% endcomment %}
+    <button type="submit">Save Booking</button>
+    <br>
+    <br>
+    
+  </form>
+<button>  <a href="{% url 'booking_list' %}">Back to Booking List</a></button>
+  <br>
+  <br>
+
+  <footer>
+    <div >
+        <div>
+            <h3>About AutoCare</h3>
+            <p>Your trusted Service for Vehicle maintenance and repairs.</p>
+        </div>
+        <div >
+            <h3>Contact Us</h3>
+            <p>Email: support@autocare.com</p>
+            <p>Phone: +91 99999999999</p>
+        </div>
+        <div >
+            <h3>Follow Us</h3>
+            <p>Facebook | Instagram | Twitter</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

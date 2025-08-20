@@ -1,0 +1,101 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+  <title>Payment List</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <nav>
+    <a href="{% url 'home' %}">Home</a> |
+   
+    <a href="{% url 'customuser_list' %}">View Customers</a>
+    <a href="{% url 'service_list' %}">Service List</a> |
+  
+    <a href="{% url 'booking_list' %}">Booking List</a> |
+  
+    {% comment %} <a href="{% url 'payment_list' %}">Payment List</a> | {% endcomment %}
+    <a href="{% url  'garage_list' %}">Garage List</a>
+  
+    <a href="{% url 'review_list' %}">Review List</a> |
+
+    <a href="{% url 'contact' %}">Contact Us</a>
+    <a href="{% url 'about' %}">About Us</a>
+ 
+</nav>
+
+<div class="container">
+
+  <h1>Manage Your Payments</h1>
+  <br>
+<br>
+  <h3><b>---> Keep track of all your **vehicle service payments** with AutoCares secure payment system.  
+     **View, edit, and manage transactions effortlessly.**</b></h3>
+  <br>
+ 
+    <h2>Payment Transactions</h2>
+   
+    <h3> <b>Below is a list of all completed and pending payments. **Ensure smooth transactions** for a free service experience.</b></h3>
+    <br>
+
+  {% if payments %}
+  <table>
+  <tr>
+          <th>ID</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Status</th>
+          <th>Actions</th>
+      </tr> 
+      {% for payment in payments %}
+      <tr>
+          <td>{{ payment.id }}</td>
+          <td>${{ payment.amount }}</td>
+          <td>{{ payment.method }}</td>
+          <td>{% if payment.success %}Success{% else %} Failed{% endif %}</td>
+          <td>
+              <a href="{% url 'payment_update' payment.pk %}" class="action-btn edit-btn">Edit</a>
+              <a href="{% url 'payment_delete' payment.pk %}" class="action-btn delete-btn">Delete</a>
+          </td>
+      </tr>
+      {% endfor %}
+  </table>
+  {% else %}
+  <p>No payments available.</p>
+  {% endif %}
+
+  <button><a href="{% url 'payment_create' %}" class="add-btn"> Add New Payment</a></button>
+</div>
+
+<br>
+<h2>Payment Methods We Accept</h2>
+<h3>
+    <ul>
+      <li><b> Credit & Debit Cards</b> (Visa, Mastercard, RuPay)</li>
+      <li> <b>UPI & Digital Wallets</b> (Google Pay, PhonePe, Paytm)</li>
+      <li><b> Net Banking</b> (All Major Banks)</li>
+      <li> <b>Cash on Service</b> (Pay after service completion)</li>
+    </ul>
+  </h3>
+  <br>
+  <br>
+<footer>
+  <div >
+      <div>
+          <h3>About AutoCare</h3>
+          <p>Your trusted Service for Vehicle maintenance and repairs.</p>
+      </div>
+      <div >
+          <h3>Contact Us</h3>
+          <p>Email: support@autocare.com</p>
+          <p>Phone: +91 99999999999</p>
+      </div>
+      <div >
+          <h3>Follow Us</h3>
+          <p>Facebook | Instagram | Twitter</p>
+      </div>
+  </div>
+</footer>
+
+</body>
+</html>

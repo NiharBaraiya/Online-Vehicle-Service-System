@@ -1,0 +1,107 @@
+
+{% load static %}  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a> |
+    
+        <a href="{% url 'customuser_list' %}">View Customers</a>
+        <a href="{% url 'service_list' %}">Service List</a> |
+       
+        <a href="{% url 'booking_list' %}">Booking List</a> |
+       
+        <a href="{% url 'payment_list' %}">Payment List</a> |
+        <a href="{% url  'garage_list' %}">Garage List</a>
+       |
+       <a href="{% url 'review_list' %}">Review List</a> |
+    
+        <a href="{% url 'contact' %}">Contact Us</a>    
+        {% comment %} <a href="{% url 'about' %}">About Us</a> {% endcomment %}
+     
+    </nav>
+
+    <h1>About Us</h1>
+    
+    {% comment %} <img src="{% static 'images/aboutus.png' %}" alt="Online Vehicle Service System"> {% endcomment %}
+    <img src="{% static 'images/about_us.png' %}" alt="Online Vehicle Service System">
+    <section>
+        <h2>Welcome to Our Website</h2>
+        <p>We are dedicated to providing the best services and solutions to our customers.</p>
+    </section>
+    <br>
+
+    <section>
+        <h2>Our Mission</h2>
+        <p>Our mission is to create a seamless experience for our users, ensuring quality, efficiency, and innovation.</p>
+    </section>
+    <br>
+
+ 
+    <section>
+        <h2>Meet Our Team</h2>
+        <ul>
+            <li><strong>Nihar Baraiya</strong> - Founder & CEO</li>
+            <li><strong>Parth chendradra</strong> - Head of Development</li>
+           
+        </ul>
+    </section>
+    <br>
+
+ 
+    <section>
+        <h2>Our Values</h2>
+        <ul>
+            <li>Customer Satisfaction</li>
+            <li>Innovation and Creativity</li>
+            <li>Transparency and Trust</li>
+            <li>Continuous Improvement</li>
+        </ul>
+    </section>
+
+  <br>
+    <section>
+        <h2>Our Journey</h2>
+        <p>Founded in 2020, our company has been growing rapidly, achieving numerous milestones along the way.</p>
+    </section>
+<br>
+   
+    <section>
+        <h2>Get in Touch</h2>
+        <p>Email: onlinevehicalservice@ourcompany.com</p>
+        <p>Phone: +1 (123) 456-7890</p>
+        <p>Address: 123 Business Street, City, Country</p>
+    </section>
+    <br>
+   <br>
+   <br>
+   <br>
+    <footer>
+        <div >
+            <div>
+                <h3>About AutoCare</h3>
+                <p>Your trusted Service for Vehicle maintenance and repairs.</p>
+            </div>
+            <div >
+                <h3>Contact Us</h3>
+                <p>Email: support@autocare.com</p>
+                <p>Phone: +91 99999999999</p>
+            </div>
+            <div >
+                <h3>Follow Us</h3>
+                <p>Facebook | Instagram | Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>

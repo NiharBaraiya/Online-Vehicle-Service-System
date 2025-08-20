@@ -1,0 +1,86 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="eng">
+<head>  
+    <title>Vehicle List</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a> |
+    
+        <a href="{% url 'customuser_list' %}">View Customers</a>
+        <a href="{% url 'service_list' %}">Service List</a> |
+     
+        <a href="{% url 'booking_list' %}">Booking List</a> |
+      
+        <a href="{% url 'payment_list' %}">Payment List</a> |
+        <a href="{% url  'garage_list' %}">Garage List</a>
+    
+        <a href="{% url 'review_list' %}">Review List</a> |
+    
+        <a href="{% url 'contact' %}">Contact Us</a>
+        <a href="{% url 'about' %}">About Us</a>
+     
+    </nav>
+    <h1>Vehicle List</h1>
+    <br>
+    
+    <div class="container">
+        <h1>Vehicle List</h1>
+
+        {% if vehicles %}
+        <table>
+            <thead>
+                {% comment %} <tr>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Registration Number</th>
+                    <th>Actions</th>
+                </tr> {% endcomment %}
+            </thead>
+            <tbody>
+                {% for vehicle in vehicles %}
+                <tr>
+                    <td>{{ vehicle.brand }}</td>
+                    <td>{{ vehicle.model }}</td>
+                    <td>{{ vehicle.registration_number }}</td>
+                    <td>
+                        <a href="{% url 'vehicle_update' vehicle.pk %}" class="btn edit-btn">Edit</a>
+                        <a href="{% url 'vehicle_delete' vehicle.pk %}" class="btn delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No vehicles available.</p>
+        {% endif %}
+<br>
+        <a href="{% url 'vehicle_create' %}" class="add-btn">Add New Vehicle</a>
+    </div>
+    <br>
+    <BR>
+    <a href="{% url 'vehicle_create' %}">Add New Vehicle</a>
+    <br>
+<br>
+    <footer>
+        <div >
+            <div>
+                <h3>About AutoCare</h3>
+                <p>Your trusted Service for Vehicle maintenance and repairs.</p>
+            </div>
+            <div >
+                <h3>Contact Us</h3>
+                <p>Email: support@autocare.com</p>
+                <p>Phone: +91 99999999999</p>
+            </div>
+            <div >
+                <h3>Follow Us</h3>
+                <p>Facebook | Instagram | Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

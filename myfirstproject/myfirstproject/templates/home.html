@@ -1,0 +1,116 @@
+
+{% load static %}  
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Vehicle Service</title>
+    {% comment %} <link rel="stylesheet" href="{% static '/style.css' %}?v=2">  {% endcomment %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a> 
+       
+        <a href="{% url 'customuser_list' %}">View Customers</a>
+        <a href="{% url 'service_list' %}">Service List</a> 
+   
+        <a href="{% url 'booking_list' %}">Booking List</a> 
+               <a href="{% url 'payment_list' %}">Payment List</a> 
+        <a href="{% url  'garage_list' %}">Garage List</a> 
+
+        <a href="{% url 'review_list' %}">Review List</a>
+    
+        <a href="{% url 'contact' %}">Contact Us</a> 
+        <a href="{% url 'about' %}">About Us</a> 
+        <a href="{% url 'logout' %}">logout</a>
+     
+    </nav>
+    <h1>Online Vehicle Service System</h1>
+    
+    <img src="{% static 'images/System.png' %}" alt="Online Vehicle Service System">
+    <br>
+    <br>
+
+    <section >
+        <div >
+            <h2>Fast & Reliable Vehicle Service</h2>
+            <p>Get your vehicle serviced by professionals. Hassle-free booking, expert mechanics, and quality assurance.</p>
+            <br>
+
+         <button>   <a href="{% url 'booking_list' %}" class="btn">Book Your Service</a></button>
+        </div>
+    </section>
+    <br>
+    <br>
+    
+    <section >
+        <h2><b>Our Services</h2>
+        <div >
+            <div >
+                {% comment %} <img src="{% static 'images/oil-change.jpg' %}" alt="Oil Change"> {% endcomment %}
+                <h3>1.Oil Change</h3>
+                <p>High-quality oil change for smooth engine performance.</p>
+            </div>
+            <div >
+                {% comment %} <img src="{% static 'images/car-repair.jpg' %}" alt="Car Repair"> {% endcomment %}
+                <h3>2.Car Repair</h3>
+                <p>Expert repair services for all major vehicle brands.</p>
+            </div>
+            <div >
+                {% comment %} <img src="{% static 'images/car-wash.jpg' %}" alt="Car Wash"> {% endcomment %}
+                <h3>3.Car Wash</h3>
+                <p>Complete car cleaning and detailing services.</p>
+            </div>
+        </div>
+    </section>
+  <br><br>
+    <!-- Customer Reviews -->
+    <section >
+        <h2>What Our Customers Say</h2>
+      
+        <div >
+          
+            <p>"Amazing service! My car feels brand new. Highly recommended!"</p>
+            <h4>- JMP</h4>
+        </div>
+      
+        <div >
+            <p>"Fast and professional! Booking was easy, and the service was top-notch."</p>
+            <h4>- GHB</h4>
+        </div>
+    </section>
+    {% comment %} {% if user.is_authenticated %}
+    <a href="{% url 'logout' %}">Logout</a>
+{% else %}
+    <a href="{% url 'login' %}">Login</a>
+{% endif %} {% endcomment %}
+   
+  
+    <footer>
+        <div >
+            <div>
+                <h3>About AutoCare</h3>
+                <p>Your trusted Service for Vehicle maintenance and repairs.</p>
+            </div>
+            <div >
+                <h3>Contact Us</h3>
+                <p>Email: support@autocare.com</p>
+                <p>Phone: +91 99999999999</p>
+            </div>
+            <div >
+                <h3>Follow Us</h3>
+                <p>Facebook | Instagram | Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+ 
+
+
+</body>
+</html>

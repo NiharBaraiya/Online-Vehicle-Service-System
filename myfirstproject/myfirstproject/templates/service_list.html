@@ -1,0 +1,106 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+  <title>Service List</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <nav>
+    <a href="{% url 'home' %}">Home</a> |
+
+    <a href="{% url 'customuser_list' %}">View Customers</a>
+    {% comment %} <a href="{% url 'service_list' %}">Service List</a> | {% endcomment %}
+
+    <a href="{% url 'booking_list' %}">Booking List</a> |
+
+    <a href="{% url 'payment_list' %}">Payment List</a> |
+    <a href="{% url  'garage_list' %}">Garage List</a>
+
+    <a href="{% url 'review_list' %}">Review List</a> |
+
+    <a href="{% url 'contact' %}">Contact Us</a>
+    <a href="{% url 'about' %}">About Us</a>
+ 
+</nav>
+  <h1>Service List</h1>
+  <br>
+  <h3><b>Welcome to Online Vehicle Service - your trusted online vehicle service system.  
+    Book services online, track your repairs, and keep your vehicle in top condition.  
+    Our expert mechanics ensure high-quality service with genuine spare parts.  
+    Experience free vehicle maintenance with doorstep pickup and delivery.</b></h3>
+ 
+  <div >
+    <br>
+   
+    <br>
+    {% if services %}
+    <table>
+        <thead>
+            <tr>
+                <th>Service Name</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr> 
+        </thead>
+        <tbody>
+            {% for service in services %}
+            <tr>
+                <td>{{ service.name }}</td>
+                <td>${{ service.price }}</td>
+                <td>{{ service.description }}</td>
+                <td>
+                    <a href="{% url 'service_update' service.pk %}" class="btn edit-btn">Edit</a>
+                    <a href="{% url 'service_delete' service.pk %}" class="btn delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    {% else %}
+    <h2>No services available.</h2>
+    {% endif %}
+
+
+ <button>   <a href="{% url 'service_create' %}" >Add New Service</a></button>
+</div>
+<br>
+<section>
+  <h2>Why Choose Our Online Vehicle Service System?</h2>
+  <h3>
+  <ul>
+    <li><b> Convenient Booking</b> - Book your vehicle service from anywhere, anytime.</li>
+    <li><b> Transparent Pricing </b>- Know the cost before you book.</li>
+    <li> <b>Certified Technicians</b> - Get service from skilled professionals.</li>
+    <li> <b>Real-Time Tracking</b> - Stay updated on service progress.</li>
+    <li> <b>Secure Payments </b>  -Multiple payment options for hassle-free transactions.</li>
+  </ul>
+</h3>
+</section>
+  <br>
+  <br>
+
+ 
+
+  <footer>
+    <div >
+        <div>
+            <h3>About AutoCare</h3>
+            <p>Your trusted Service for Vehicle maintenance and repairs.</p>
+        </div>
+        <div >
+            <h3>Contact Us</h3>
+            <p>Email: support@autocare.com</p>
+            <p>Phone: +91 99999999999</p>
+        </div>
+        <div >
+            <h3>Follow Us</h3>
+            <p>Facebook | Instagram | Twitter</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

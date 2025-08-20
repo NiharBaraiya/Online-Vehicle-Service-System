@@ -1,0 +1,74 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Review</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Links -->
+    <nav>
+      <a href="{% url 'home' %}">Home</a> |
+    
+      <a href="{% url 'customuser_list' %}">View Customers</a>
+      <a href="{% url 'service_list' %}">Service List</a> |
+   
+      <a href="{% url 'booking_list' %}">Booking List</a> |
+    
+      <a href="{% url 'payment_list' %}">Payment List</a> |
+      <a href="{% url  'garage_list' %}">Garage List</a>
+      <a href="{% url 'review_list' %}">Review List</a> |
+      {% comment %} <a href="{% url 'review_form' %}">Review Form</a> {% endcomment %}
+  
+      <a href="{% url 'contact' %}">Contact Us</a>
+      <a href="{% url 'about' %}">About Us</a>
+   
+  </nav>
+
+    <h1>Submit Your Review</h1>
+
+    <form action="" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% comment %} <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="rating">Rating (1-5):</label>
+        <input type="number" id="rating" name="rating" min="1" max="5" required><br><br>
+
+        <label for="review">Your Review:</label><br>
+        <textarea id="review" name="review" rows="4" cols="50" required></textarea><br><br> {% endcomment %}
+
+        <button type="submit">Submit Review</button>
+    </form>
+   <button> <a href="{% url 'review_list' %}" class="btn">Back to Review List</a> </button>
+
+
+    <br>
+<br>
+    <footer>
+        <div >
+            <div>
+                <h3>About AutoCare</h3>
+                <p>Your trusted Service for Vehicle maintenance and repairs.</p>
+            </div>
+            <div >
+                <h3>Contact Us</h3>
+                <p>Email: support@autocare.com</p>
+                <p>Phone: +91 99999999999</p>
+            </div>
+            <div >
+                <h3>Follow Us</h3>
+                <p>Facebook | Instagram | Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
